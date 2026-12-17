@@ -25,3 +25,15 @@ Pushes to `main` deploy automatically via GitHub Actions.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Social preview images
+
+Text-based 1280x640 cards live in `site/assets/social/` and double as the
+site og:image set (`rubait.png`, `simplearch.png`). GitHub repo social
+previews cannot be set via API — upload manually per repo:
+Settings > General > Social preview > Edit > Upload an image.
+
+- `jadman.png` -> snowfox-rubait/jadman
+- `task-idea.png` -> snowfox-rubait/task-idea
+- `cookie-master.png` -> snowfox-rubait/cookie-master
+- `browser-ricing.png` -> snowfox-rubait/browser-ricing

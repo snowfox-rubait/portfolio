@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rubait.me/</loc></url>
-  <url><loc>https://rubait.me/projects/</loc></url>
-  <url><loc>https://rubait.me/projects/simplearch/</loc></url>
-  <url><loc>https://rubait.me/projects/jadman/</loc></url>
-  <url><loc>https://rubait.me/projects/cookie-master/</loc></url>
-  <url><loc>https://rubait.me/projects/task-idea/</loc></url>
-  <url><loc>https://rubait.me/homelab/</loc></url>
-  <url><loc>https://rubait.me/demos/</loc></url>
-  <url><loc>https://rubait.me/about/</loc></url>
+  <url><loc>https://rubait.me/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rubait.me/projects/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rubait.me/projects/simplearch/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rubait.me/projects/jadman/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rubait.me/projects/cookie-master/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rubait.me/projects/task-idea/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rubait.me/homelab/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rubait.me/demos/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://rubait.me/about/</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
