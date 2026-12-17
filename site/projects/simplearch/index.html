@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimpleArch — rubait</title>
+<meta name="description" content="SimpleArch turns a bare Arch Linux install into a complete daily-driver OS: visual archinstall guide plus a post-install web selector generating one safe setup script. Live at simplearch.live.">
+<meta property="og:title" content="SimpleArch — rubait">
+<meta property="og:description" content="SimpleArch turns a bare Arch Linux install into a complete daily-driver OS: visual archinstall guide plus a post-install web selector generating one safe setup script. Live at simplearch.live.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubait.me/projects/simplearch/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="tilde">~/</span>rubait<span class="cursor" aria-hidden="true"></span></a>
+<nav aria-label="Main"><a href="/">home</a><a href="/projects/" aria-current="page">projects</a><a href="/homelab/">homelab</a><a href="/demos/">demos</a><a href="/about/">about</a><a href="https://github.com/snowfox-rubait" rel="me">github ↗</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap pagehead"><p class="crumb"><a href="/">~/</a> <a href="/projects/">projects</a> / simplearch</p>
+<div class="meta" style="margin-bottom:.8rem"><span class="pill live">live</span><span class="tag">arch-linux</span><span class="tag">next.js</span><span class="tag">cloudflare-pages</span><span class="tag">typescript</span></div>
+<h1>SimpleArch</h1><p class="lede">Arch Linux is powerful and unforgiving to newcomers. SimpleArch turns a bare install into a complete, working daily-driver OS — dev work, gaming, daily use, ricing — with freedom of choice at every layer instead of someone else's opinionated distro.</p>
+<div class="cta"><a class="btn primary" href="https://simplearch.live">Visit simplearch.live ↗</a><a class="btn" href="https://github.com/snowfox-rubait/simplearch">GitHub ↗</a></div></div>
+<section><div class="wrap prose">
+<h2><span class="hash">##</span> Two layers</h2>
+<p><strong>1. Interactive pre-install guide.</strong> Step-by-step visual guidance through the official <code>archinstall</code>, prescribing the Minimal profile so you own the desktop you build on top — no mystery defaults.</p>
+<p><strong>2. Post-install web selector.</strong> An à-la-carte catalog across 42 categories — desktop, GPU stack (Intel/AMD/NVIDIA/VM), AUR helper bootstrap, packages, systemd services, environment, dotfiles, keybindings — compiled into <strong>one generated shell script</strong> you review and run. Four modes, from full desktop to ancient-hardware X11 with zram.</p>
+<h2><span class="hash">##</span> Engineering notes</h2>
+<ul>
+<li>Next.js + React + Tailwind, statically exported to Cloudflare Pages; the catalog is file-driven JSON compiled at build time, with a drift check in CI.</li>
+<li>Script generation is server-side on a Pages Function: you submit a manifest, the server generates the script and stores it briefly in KV under a short slug. The endpoint never hosts arbitrary user scripts — that hole was found in audit and closed, with rate limiting on top.</li>
+<li>Infrastructure is Terraform-managed (Pages project, KV, domains, WAF rate limit); merges to <code>main</code> auto-deploy via GitHub Actions with a scoped, Pages-write-only token.</li>
+<li>Canonical domain is <strong>simplearch.live</strong>; the old simplearch.snowfox.live address 301-redirects to it.</li>
+</ul>
+<div class="callout"><strong>Status:</strong> live and in active use. Contributions welcome — new catalog packages are submitted as a small template (metadata + before/after screenshots) via issue or PR.</div>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+<span class="mono">© <span id="year">2026</span> rubait · built by hand, no framework, hosted on Cloudflare Pages</span>
+<nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/homelab/">Homelab</a><a href="/demos/">Demos</a><a href="/about/">About</a><a href="https://github.com/snowfox-rubait">GitHub</a></nav>
+</div></footer>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>

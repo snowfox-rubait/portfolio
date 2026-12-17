@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>task-idea — rubait</title>
+<meta name="description" content="task-idea is a keyboard-first idea/project/task system for Omarchy: a thin tq CLI and capture panel over completely unmodified Taskwarrior, with ancestry, inherited purpose and time logging.">
+<meta property="og:title" content="task-idea — rubait">
+<meta property="og:description" content="task-idea is a keyboard-first idea/project/task system for Omarchy: a thin tq CLI and capture panel over completely unmodified Taskwarrior, with ancestry, inherited purpose and time logging.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubait.me/projects/task-idea/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="tilde">~/</span>rubait<span class="cursor" aria-hidden="true"></span></a>
+<nav aria-label="Main"><a href="/">home</a><a href="/projects/" aria-current="page">projects</a><a href="/homelab/">homelab</a><a href="/demos/">demos</a><a href="/about/">about</a><a href="https://github.com/snowfox-rubait" rel="me">github ↗</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap pagehead"><p class="crumb"><a href="/">~/</a> <a href="/projects/">projects</a> / task-idea</p>
+<div class="meta" style="margin-bottom:.8rem"><span class="pill live">live</span><span class="tag">omarchy</span><span class="tag">taskwarrior</span><span class="tag">quickshell</span><span class="tag">python</span></div>
+<h1>task-idea</h1><p class="lede">Capturing a thought should cost one keystroke and zero context switch — and the system should know <em>why</em> a task exists, not just what it is. task-idea is a thin layer over unmodified Taskwarrior that adds exactly that, inside Omarchy.</p>
+<div class="cta"><a class="btn primary" href="https://github.com/snowfox-rubait/task-idea">GitHub ↗</a><a class="btn" href="/projects/">All projects →</a></div></div>
+<section><div class="wrap prose">
+<h2><span class="hash">##</span> Design</h2>
+<ul>
+<li><strong>Super+N capture panel</strong> in the Omarchy bar: type, hit enter, it's saved — the panel stays open showing your inbox so capture never feels like shouting into a void. The bar itself shows the active task, or what's next.</li>
+<li><strong><code>tq</code> CLI</strong> with a capture grammar for kind, purpose and blocking relationships; <code>tq next</code> walks ancestry so every task shows its inherited purpose.</li>
+<li><strong>Unmodified Taskwarrior underneath.</strong> I evaluated building a new task engine and rejected it: Taskwarrior's UDAs and dependencies already model this. The layer is small, replaceable, and your data stays in a battle-tested format.</li>
+<li>An on-modify hook writes a <strong>time log</strong> (JSONL) whenever tasks start and stop — history Taskwarrior itself doesn't keep.</li>
+</ul>
+<h2><span class="hash">##</span> Engineering notes</h2>
+<ul>
+<li>Single-file Python CLI, ~95&nbsp;ms per command, with a test suite and a <code>doctor</code> command that verifies the whole installation.</li>
+<li>Built and iterated in the open: architecture, setup and history documents in the repo record what was tried, what broke, and why.</li>
+</ul>
+<div class="callout"><strong>Status:</strong> live on my own desktop daily. If you run Omarchy and Taskwarrior, it should drop in.</div>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+<span class="mono">© <span id="year">2026</span> rubait · built by hand, no framework, hosted on Cloudflare Pages</span>
+<nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/homelab/">Homelab</a><a href="/demos/">Demos</a><a href="/about/">About</a><a href="https://github.com/snowfox-rubait">GitHub</a></nav>
+</div></footer>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>

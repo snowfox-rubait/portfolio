@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie Master — rubait</title>
+<meta name="description" content="Cookie Master captures browser cookies for yt-dlp, gallery-dl and curl without plaintext ever touching disk: age encryption in the extension, on-demand in-memory decryption in cookie-jar.">
+<meta property="og:title" content="Cookie Master — rubait">
+<meta property="og:description" content="Cookie Master captures browser cookies for yt-dlp, gallery-dl and curl without plaintext ever touching disk: age encryption in the extension, on-demand in-memory decryption in cookie-jar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubait.me/projects/cookie-master/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="tilde">~/</span>rubait<span class="cursor" aria-hidden="true"></span></a>
+<nav aria-label="Main"><a href="/">home</a><a href="/projects/" aria-current="page">projects</a><a href="/homelab/">homelab</a><a href="/demos/">demos</a><a href="/about/">about</a><a href="https://github.com/snowfox-rubait" rel="me">github ↗</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap pagehead"><p class="crumb"><a href="/">~/</a> <a href="/projects/">projects</a> / cookie master</p>
+<div class="meta" style="margin-bottom:.8rem"><span class="pill live">live</span><span class="tag">rust</span><span class="tag">age-encryption</span><span class="tag">browser-extension</span><span class="tag">privacy</span></div>
+<h1>Cookie Master</h1><p class="lede">Power users need browser cookies outside the browser — for yt-dlp, gallery-dl, curl. The usual answer is a plaintext <code>cookies.txt</code> sitting on disk, which is a session-hijacking kit waiting to be copied. Cookie Master makes the plaintext never exist.</p>
+<div class="cta"><a class="btn primary" href="https://github.com/snowfox-rubait/cookie-master">GitHub ↗</a><a class="btn" href="https://github.com/snowfox-rubait/cookie-master-bot">Bot variant ↗</a><a class="btn" href="https://github.com/snowfox-rubait/yt-dlp-cookie-master">yt-dlp plugin ↗</a></div></div>
+<section><div class="wrap prose">
+<h2><span class="hash">##</span> How it works</h2>
+<ul>
+<li>The <strong>browser extension encrypts cookies with your age public key before they leave the browser</strong> — the local listener only ever receives ciphertext.</li>
+<li><strong>cookie-jar</strong> authenticates requests, stores only encrypted blobs in SQLite, and decrypts <strong>on demand, in memory</strong>, for the tool that asked. Nothing plaintext is written to disk.</li>
+<li>A <strong>headless bot variant</strong> swaps the listener for an encrypted bundle file, so servers and bots can import cookies with no TUI and no HTTP surface.</li>
+<li>A <strong>yt-dlp plugin</strong> injects the decrypted cookies at runtime, closing the loop for the most common use case.</li>
+</ul>
+<h2><span class="hash">##</span> Why it exists</h2>
+<p>This started as infrastructure for my own Telegram downloader bot, which needs authenticated downloads on a home server. The design rule throughout: a stolen database, a leaked backup, or a curious process should yield ciphertext and nothing else. It runs in production on my homelab every day.</p>
+<table>
+<tr><th>Piece</th><th>Role</th></tr>
+<tr><td><strong>cookie-master</strong></td><td>Extension + local listener + cookie-jar TUI for desktop use</td></tr>
+<tr><td><strong>cookie-master-bot</strong></td><td>Encrypted-bundle import, headless runtime decryption for bots/servers</td></tr>
+<tr><td><strong>yt-dlp-cookie-master</strong></td><td>yt-dlp plugin that injects cookies from the vault at runtime</td></tr>
+</table>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+<span class="mono">© <span id="year">2026</span> rubait · built by hand, no framework, hosted on Cloudflare Pages</span>
+<nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/homelab/">Homelab</a><a href="/demos/">Demos</a><a href="/about/">About</a><a href="https://github.com/snowfox-rubait">GitHub</a></nav>
+</div></footer>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>

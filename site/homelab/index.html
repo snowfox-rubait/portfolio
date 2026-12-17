@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homelab — rubait</title>
+<meta name="description" content="rubait's Proxmox homelab: n8n automation hub, Telegram downloader bot, Pi-hole, Kiwix offline library, Vaultwarden, Terraform-managed infrastructure and tested backups.">
+<meta property="og:title" content="Homelab — rubait">
+<meta property="og:description" content="rubait's Proxmox homelab: n8n automation hub, Telegram downloader bot, Pi-hole, Kiwix offline library, Vaultwarden, Terraform-managed infrastructure and tested backups.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubait.me/homelab/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="tilde">~/</span>rubait<span class="cursor" aria-hidden="true"></span></a>
+<nav aria-label="Main"><a href="/">home</a><a href="/projects/">projects</a><a href="/homelab/" aria-current="page">homelab</a><a href="/demos/">demos</a><a href="/about/">about</a><a href="https://github.com/snowfox-rubait" rel="me">github ↗</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap pagehead"><p class="crumb"><a href="/">~/</a> homelab</p>
+<h1>The homelab</h1>
+<p class="lede">A Proxmox host — codename <strong>snowfox</strong> — running the services my projects and daily life depend on. Small hardware, serious operations: everything documented, backed up, monitored, and alerting into Telegram.</p></div>
+<section><div class="wrap prose">
+<h2><span class="hash">##</span> What's running</h2>
+<table>
+<tr><th>Service</th><th>What it does</th></tr>
+<tr><td><strong>Proxmox VE</strong></td><td>LXC/VM host for everything below; guests boot in order, power managed by battery-aware shutdown rules</td></tr>
+<tr><td><strong>n8n automation hub</strong></td><td>HMAC-signed webhook receiver dispatching Proxmox, WAN and Pi-hole health alerts to Telegram; daily credential-breach watchdog</td></tr>
+<tr><td><strong>Telegram downloader bot</strong></td><td>Downloads media via yt-dlp/gallery-dl and keeps files on the home server; encrypted-cookie pipeline for login-gated sources</td></tr>
+<tr><td><strong>Pi-hole</strong></td><td>Network-wide DNS filtering, with statistics wired into the alert hub</td></tr>
+<tr><td><strong>Kiwix</strong></td><td>Offline library: 34 books / ~11 GiB of ZIM archives, readable with the internet down</td></tr>
+<tr><td><strong>Vaultwarden</strong></td><td>Self-hosted password manager — secrets stay on my hardware</td></tr>
+<tr><td><strong>MIUroutine</strong></td><td>University class-routine monitoring with a Cloudflare edge worker and Telegram notifications</td></tr>
+<tr><td><strong>OpenWrt routing</strong></td><td>Dual-router setup with policy routing; a captive-portal design is documented and waiting its turn</td></tr>
+</table>
+<h2><span class="hash">##</span> How it's operated</h2>
+<ul>
+<li><strong>Infrastructure as code:</strong> Terraform (local, self-managed state) for Proxmox, Cloudflare DNS/Pages/WAF, and ACME certificates. No hosted control plane.</li>
+<li><strong>Backups that are tested:</strong> vzdump snapshots pulled off-host with SHA-256 verification and an actual restore test — a backup you haven't restored is a hope, not a backup.</li>
+<li><strong>Alerting with teeth:</strong> failed units, critical guests down, storage thresholds, SMART degradation and stale backups all page me on Telegram; forged webhook events get 401s.</li>
+<li><strong>Honest capacity calls:</strong> Immich is deliberately <em>not</em> running — the hardware would deny its full benefit and its ML is resource-heavy. Saying no is an architecture decision too.</li>
+<li><strong>Documentation as a lab notebook:</strong> architecture experiments, failure logs, runbooks and roadmaps live in the <a href="https://github.com/snowfox-rubait/lab">lab repo</a> — including the mistakes.</li>
+</ul>
+<div class="callout blue"><strong>Why bother?</strong> Because my flagship projects need somewhere real to run. Cookie Master's bot variant, the downloader bot and MIUroutine are production workloads here, not demos — the homelab is where they earn their status labels.</div>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+<span class="mono">© <span id="year">2026</span> rubait · built by hand, no framework, hosted on Cloudflare Pages</span>
+<nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/homelab/">Homelab</a><a href="/demos/">Demos</a><a href="/about/">About</a><a href="https://github.com/snowfox-rubait">GitHub</a></nav>
+</div></footer>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>

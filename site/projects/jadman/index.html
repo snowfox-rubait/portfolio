@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JADMan — rubait</title>
+<meta name="description" content="JADMan is a keyboard-driven, terminal-native download manager for Linux built in Rust — an IDM replacement with a persistent daemon, fast TUI, segmented downloads and browser integration.">
+<meta property="og:title" content="JADMan — rubait">
+<meta property="og:description" content="JADMan is a keyboard-driven, terminal-native download manager for Linux built in Rust — an IDM replacement with a persistent daemon, fast TUI, segmented downloads and browser integration.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubait.me/projects/jadman/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="tilde">~/</span>rubait<span class="cursor" aria-hidden="true"></span></a>
+<nav aria-label="Main"><a href="/">home</a><a href="/projects/" aria-current="page">projects</a><a href="/homelab/">homelab</a><a href="/demos/">demos</a><a href="/about/">about</a><a href="https://github.com/snowfox-rubait" rel="me">github ↗</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap pagehead"><p class="crumb"><a href="/">~/</a> <a href="/projects/">projects</a> / jadman</p>
+<div class="meta" style="margin-bottom:.8rem"><span class="pill dev">in development</span><span class="tag">rust</span><span class="tag">tui</span><span class="tag">daemon</span><span class="tag">linux</span></div>
+<h1>JADMan</h1><p class="lede">Internet Download Manager is the gold standard on Windows, and Linux has never had a real answer to it. JADMan is that answer: a keyboard-driven, terminal-native download manager and stream interceptor, built in Rust. No Electron. No GUI framework. No mouse required.</p>
+<div class="cta"><a class="btn primary" href="https://github.com/snowfox-rubait/jadman">GitHub ↗</a><a class="btn" href="/projects/cookie-master/">Cookie Master →</a></div></div>
+<section><div class="wrap prose">
+<h2><span class="hash">##</span> Architecture</h2>
+<ul>
+<li><strong>Persistent daemon</strong> owns the queue, scheduling and state; the <strong>TUI</strong> is a fast, keyboard-first client. Downloads survive closing the interface.</li>
+<li><strong>Segmented file downloads</strong> plus media/stream capture from thousands of sites via yt-dlp, with browser native-messaging integration for one-click capture.</li>
+<li><strong>Cookie integration</strong> through my Cookie Master vault, so login-gated downloads work without plaintext cookie files.</li>
+<li>aria2/yt-dlp do the heavy lifting as engines; JADMan orchestrates, schedules and presents.</li>
+</ul>
+<h2><span class="hash">##</span> Engineering notes</h2>
+<ul>
+<li>Phase 1 was a security-hardening pass: loopback-only RPC with secrets, HTTP token/session auth, cookie non-persistence and redaction, path containment, shell-free ffmpeg invocation, CI gates.</li>
+<li>Documentation is treated as a deliverable — a full manual, architecture docs, and an honest capability matrix that distinguishes verified behaviour from planned behaviour.</li>
+<li>Plugin boundaries are the current design frontier: optional engines and cookie providers behind a fail-closed interface, instead of hard-coded paths.</li>
+</ul>
+<div class="callout"><strong>Status:</strong> in development, public code, no release binaries yet. If you build from source, issues with reproduction steps are gold.</div>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+<span class="mono">© <span id="year">2026</span> rubait · built by hand, no framework, hosted on Cloudflare Pages</span>
+<nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/homelab/">Homelab</a><a href="/demos/">Demos</a><a href="/about/">About</a><a href="https://github.com/snowfox-rubait">GitHub</a></nav>
+</div></footer>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>

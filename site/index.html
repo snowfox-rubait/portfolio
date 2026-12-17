@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rubait — terminal tools, homelab, open source</title>
+<meta name="description" content="rubait builds terminal tools, an Arch Linux post-install platform, a Rust download manager, encrypted cookie tooling, and runs a Proxmox homelab. Flagships: SimpleArch, JADMan, Cookie Master, task-idea.">
+<meta property="og:title" content="rubait — terminal tools, homelab, open source">
+<meta property="og:description" content="rubait builds terminal tools, an Arch Linux post-install platform, a Rust download manager, encrypted cookie tooling, and runs a Proxmox homelab. Flagships: SimpleArch, JADMan, Cookie Master, task-idea.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubait.me/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="tilde">~/</span>rubait<span class="cursor" aria-hidden="true"></span></a>
+<nav aria-label="Main"><a href="/" aria-current="page">home</a><a href="/projects/">projects</a><a href="/homelab/">homelab</a><a href="/demos/">demos</a><a href="/about/">about</a><a href="https://github.com/snowfox-rubait" rel="me">github ↗</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap hero">
+<p class="kicker">whoami</p>
+<h1>I build tools for the<br><span class="accent">terminal</span>, the <span class="accent2">homelab</span>,<br>and the keyboard.</h1>
+<p class="lede">I'm <strong>rubait</strong> — a CSE student at Manarat International University in Bangladesh who runs Arch Linux, a Proxmox homelab, and a small fleet of open-source projects. Everything here is real, running, and honestly labelled: live, in development, concept, or archived.</p>
+<div class="cta"><a class="btn primary" href="/projects/">Browse projects →</a><a class="btn" href="/demos/">Live demos</a><a class="btn" href="https://github.com/snowfox-rubait">github.com/snowfox-rubait ↗</a></div>
+<div class="term" role="img" aria-label="Terminal showing rubait's flagship projects and homelab status">
+<div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">rubait@snowfox: ~</span></div>
+<div class="term-body"><span class="p">$</span> ls ~/flagships
+<span class="b">simplearch</span>   <span class="o">Arch post-install platform — live at simplearch.live</span>
+<span class="b">jadman</span>       <span class="o">Rust TUI download manager, an IDM replacement</span>
+<span class="b">cookie-master</span> <span class="o">age-encrypted browser cookies for yt-dlp &amp; friends</span>
+<span class="b">task-idea</span>    <span class="o">keyboard-first tasks for Omarchy over Taskwarrior</span>
+<span class="p">$</span> systemctl status homelab
+<span class="o">● proxmox · n8n automation · pi-hole · kiwix · telegram bots — </span><span class="p">running</span>
+<span class="p">$</span> <span class="c"># status labels on this site mean what they say</span></div>
+</div>
+</div>
+
+<section><div class="wrap">
+<h2><span class="hash">##</span> Flagships</h2>
+<p class="sub">Four projects worth your attention. The rest of the catalogue is on the <a href="/projects/">projects page</a>.</p>
+<div class="grid two">
+<article class="card"><div class="meta"><span class="pill live">live</span><span class="tag">arch-linux</span><span class="tag">next.js</span><span class="tag">cloudflare</span></div><h3><a href="/projects/simplearch/">SimpleArch</a></h3><p>Turns a bare Arch Linux install into a complete daily-driver OS: a visual archinstall guide plus a post-install web selector that generates one safe setup script — GPU drivers, packages, services, dotfiles.</p><div class="links"><a href="/projects/simplearch/">case study →</a><a href="https://simplearch.live">simplearch.live ↗</a><a href="https://github.com/snowfox-rubait/simplearch">github ↗</a></div></article>
+<article class="card"><div class="meta"><span class="pill dev">in development</span><span class="tag">rust</span><span class="tag">tui</span><span class="tag">linux</span></div><h3><a href="/projects/jadman/">JADMan</a></h3><p>Just Another Download Manager — a keyboard-driven, terminal-native IDM replacement for Linux, built in Rust: persistent daemon, fast TUI, segmented downloads, media capture and browser integration. No Electron, no mouse required.</p><div class="links"><a href="/projects/jadman/">case study →</a><a href="https://github.com/snowfox-rubait/jadman">github ↗</a></div></article>
+<article class="card"><div class="meta"><span class="pill live">live</span><span class="tag">rust</span><span class="tag">age-encryption</span><span class="tag">yt-dlp</span></div><h3><a href="/projects/cookie-master/">Cookie Master</a></h3><p>Secure, local-first browser cookie capture for yt-dlp, gallery-dl and curl. The extension encrypts cookies with age before they leave the browser; decryption happens only on demand, in memory, never written to disk.</p><div class="links"><a href="/projects/cookie-master/">case study →</a><a href="https://github.com/snowfox-rubait/cookie-master">github ↗</a></div></article>
+<article class="card"><div class="meta"><span class="pill live">live</span><span class="tag">omarchy</span><span class="tag">taskwarrior</span><span class="tag">python</span></div><h3><a href="/projects/task-idea/">task-idea</a></h3><p>A keyboard-first idea/project/task system for Omarchy: a thin tq CLI and capture panel over completely unmodified Taskwarrior, with ancestry, inherited purpose and time logging.</p><div class="links"><a href="/projects/task-idea/">case study →</a><a href="https://github.com/snowfox-rubait/task-idea">github ↗</a></div></article>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2><span class="hash">##</span> The homelab behind it</h2>
+<p class="sub">A Proxmox host running the services my projects depend on — automation, DNS filtering, an offline library, self-hosted secrets, and Telegram bots that do real work. Documented like an engineering notebook, failure logs included.</p>
+<div class="stats">
+<div class="stat"><div class="n">Proxmox</div><div class="l">LXC/VM host for every service</div></div>
+<div class="stat"><div class="n">n8n</div><div class="l">HMAC-signed alert &amp; automation hub</div></div>
+<div class="stat"><div class="n">34 books</div><div class="l">offline Kiwix library, ~11 GiB of ZIMs</div></div>
+<div class="stat"><div class="n">24/7</div><div class="l">Telegram downloader + routine bots</div></div>
+</div>
+<p><a href="/homelab/">Tour the homelab →</a></p>
+</div></section>
+
+<section><div class="wrap">
+<h2><span class="hash">##</span> Try something</h2>
+<p class="sub">Small tools with live demos — a 3D pose editor and a Game of Life board that exports animated SVGs for GitHub profiles (it's the animation on mine).</p>
+<p><a class="btn" href="/demos/">Open the demos page →</a></p>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+<span class="mono">© <span id="year">2026</span> rubait · built by hand, no framework, hosted on Cloudflare Pages</span>
+<nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/homelab/">Homelab</a><a href="/demos/">Demos</a><a href="/about/">About</a><a href="https://github.com/snowfox-rubait">GitHub</a></nav>
+</div></footer>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>
