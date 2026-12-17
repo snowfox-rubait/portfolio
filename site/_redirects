@@ -1,5 +1,4 @@
-# Preserve GitHub Pages project demos after rubait.me moves to Cloudflare Pages.
-# These only take effect once the CNAME is removed from snowfox-rubait.github.io
-# so the project sites serve from snowfox-rubait.github.io again (see README cutover plan).
-/pose-dummy/*  https://snowfox-rubait.github.io/pose-dummy/:splat  301
-/gameOfLife/*  https://snowfox-rubait.github.io/gameOfLife/:splat  301
+# Demos moved to snowfox.live subdomains; preserve old rubait.me paths.
+https://www.rubait.me/*  https://rubait.me/:splat  301
+/pose-dummy/*  https://pose-dummy.snowfox.live/:splat  301
+/gameOfLife/*  https://gameoflife.snowfox.live/:splat  301
