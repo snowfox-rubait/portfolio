@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>browser-ricing — Vim-modal Firefox/Zen browsing by Abdullah Al Rubait Turzo (rubait)</title>
+<meta name="description" content="browser-ricing by rubait is Vim-style modal browsing for Firefox/Zen on Arch + Hyprland: NORMAL/INSERT/VISUAL/HINT/COMMAND modes, Space leader with which-key, fuzzy pickers, link hints, zero-chrome userChrome.css and a native-messaging bridge to Hyprland.">
+<meta name="author" content="Abdullah Al Rubait Turzo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://rubait.me/projects/browser-ricing/">
+<meta property="og:title" content="browser-ricing — Vim-modal Firefox/Zen browsing by Abdullah Al Rubait Turzo (rubait)">
+<meta property="og:description" content="browser-ricing by rubait is Vim-style modal browsing for Firefox/Zen on Arch + Hyprland: NORMAL/INSERT/VISUAL/HINT/COMMAND modes, Space leader with which-key, fuzzy pickers, link hints, zero-chrome userChrome.css and a native-messaging bridge to Hyprland.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rubait.me/projects/browser-ricing/">
+<meta property="og:site_name" content="rubait.me">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://rubait.me/assets/social/browser-ricing.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="browser-ricing — Vim-modal Firefox/Zen browsing by Abdullah Al Rubait Turzo (rubait)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="browser-ricing — Vim-modal Firefox/Zen browsing by Abdullah Al Rubait Turzo (rubait)">
+<meta name="twitter:description" content="browser-ricing by rubait is Vim-style modal browsing for Firefox/Zen on Arch + Hyprland: NORMAL/INSERT/VISUAL/HINT/COMMAND modes, Space leader with which-key, fuzzy pickers, link hints, zero-chrome userChrome.css and a native-messaging bridge to Hyprland.">
+<meta name="twitter:image" content="https://rubait.me/assets/social/browser-ricing.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "browser-ricing",
+  "url": "https://rubait.me/projects/browser-ricing/",
+  "description": "Vim-style modal browsing for Firefox/Zen on Arch + Hyprland: NORMAL/INSERT/VISUAL/HINT/COMMAND modes, Space leader with which-key, fuzzy pickers, link hints, zero-chrome userChrome.css and a native-messaging bridge to Hyprland.",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Linux",
+  "codeRepository": "https://github.com/snowfox-rubait/browser-ricing",
+  "author": {
+    "@id": "https://rubait.me/#person"
+  }
+}
+</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/"><span class="tilde">~/</span>rubait<span class="cursor" aria-hidden="true"></span></a>
+<nav aria-label="Main"><a href="/">home</a><a href="/projects/" aria-current="page">projects</a><a href="/homelab/">homelab</a><a href="/demos/">demos</a><a href="/about/">about</a><a href="https://github.com/snowfox-rubait" rel="me">github &#8599;</a></nav>
+</div></header>
+<main id="main">
+
+<div class="wrap pagehead"><p class="crumb"><a href="/">~/</a> <a href="/projects/">projects</a> / browser-ricing</p>
+<div class="meta" style="margin-bottom:.8rem"><span class="pill live">live</span><span class="tag">firefox</span><span class="tag">zen</span><span class="tag">hyprland</span><span class="tag">neovim</span></div>
+<h1>browser-ricing</h1><p class="lede">The browser is the one app that never learned my keybindings. browser-ricing gives Firefox/Zen the LazyVim muscle memory everything else on my desktop already has: modal editing, a Space leader, fuzzy everything — keyboard-first, mouse optional.</p>
+<div class="cta"><a class="btn primary" href="https://github.com/snowfox-rubait/browser-ricing">GitHub &#8599;</a><a class="btn" href="/projects/">All projects &#8594;</a></div></div>
+<section><div class="wrap prose">
+<h2><span class="hash">##</span> Design</h2>
+<ul>
+<li><strong>Five modes</strong> — NORMAL / INSERT / VISUAL / HINT / COMMAND — with a <code>&lt;Space&gt;</code> leader and which-key popup, so the keymap is discoverable instead of memorised.</li>
+<li><strong>Fuzzy pickers</strong> for buffers, history, bookmarks and downloads; <strong>link hints</strong> for everything clickable.</li>
+<li><strong>Zero-chrome <code>userChrome.css</code></strong> plus a native-messaging bridge to Hyprland, so the browser behaves like one more tiled window instead of its own desktop.</li>
+<li>Two projects in one repo: a frozen <strong>Firefox capability audit</strong> (what Firefox can actually do — mode hiding, userChrome, native messaging, link hints) and the Firefox-Neovim environment it led to. Evidence first, then the build.</li>
+</ul>
+<h2><span class="hash">##</span> Engineering notes</h2>
+<ul>
+<li>Extension v1.0.1, Manifest V2 today; the MV3 migration is tracked openly in the repo rather than hand-waved.</li>
+<li>Honest test status, audited per key: of 50 acceptance keys, 6 genuinely asserted, 7 inferred, 12 screenshot-checked, 25 untested. The audit replaced a former "100% PASS" badge — the numbers say what they mean.</li>
+<li>Installer builds the extension zip itself and registers the native-messaging host; no committed build artifacts. Requires Arch / Hyprland / Wayland (Omarchy).</li>
+</ul>
+<div class="callout"><strong>Status:</strong> live as my daily browser on Omarchy. Personal project, MIT licensed, contributions welcome.</div>
+</div></section>
+
+<section><div class="wrap prose"><h2><span class="hash">##</span> More flagships</h2><p><a href="/projects/simplearch/">SimpleArch</a> &#183; <a href="/projects/jadman/">JADMan</a> &#183; <a href="/projects/cookie-master/">Cookie Master</a> &#183; <a href="/projects/task-idea/">task-idea</a> — or the full <a href="/projects/">projects catalogue</a> by <a href="/about/">Abdullah Al Rubait Turzo (rubait)</a>.</p></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+<span class="mono">&#169; <span id="year">2026</span> rubait &#183; built by hand, no framework, hosted on Cloudflare Pages</span>
+<nav aria-label="Footer"><a href="/projects/">Projects</a><a href="/homelab/">Homelab</a><a href="/demos/">Demos</a><a href="/about/">About</a><a href="https://github.com/snowfox-rubait">GitHub</a></nav>
+</div></footer>
+<script src="/assets/main.js" defer></script>
+</body>
+</html>
